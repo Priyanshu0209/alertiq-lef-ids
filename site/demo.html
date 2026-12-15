@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlertIQ Live Demo — Federated Intrusion Detection</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f7f9fc; color: #1a2a3d; }
+  header { background: #1d4e89; color: #fff; padding: 34px 20px 26px; text-align: center; }
+  header h1 { font-size: 38px; margin: 0 0 6px; }
+  header p { margin: 0; color: #dbe7f5; font-size: 16px; }
+  .bar { height: 5px; background: #e87c2e; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+  .controls { text-align: center; margin: 10px 0 24px; }
+  button { background: #e87c2e; color: #fff; border: 0; padding: 13px 28px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin: 4px; }
+  button.blue { background: #1d4e89; }
+  button:disabled { opacity: .5; cursor: default; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .stat { background: #fff; border: 1px solid #d7e1ec; border-radius: 10px; padding: 16px; text-align: center; }
+  .stat .num { font-size: 30px; font-weight: 700; color: #1d4e89; }
+  .stat .lbl { color: #5c6b7d; font-size: 13px; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d7e1ec; border-radius: 10px; overflow: hidden; font-size: 14.5px; }
+  th { background: #1d4e89; color: #fff; text-align: left; padding: 11px 13px; }
+  td { padding: 10px 13px; border-top: 1px solid #e3edf7; }
+  .attack { color: #c0392b; font-weight: 700; }
+  .normal { color: #1e8449; font-weight: 700; }
+  .why { color: #5c6b7d; font-size: 13.5px; }
+  .note { background: #fff7ee; border: 1px solid #f3d3ae; border-radius: 10px; padding: 16px 18px; color: #7a4a12; line-height: 1.55; margin-top: 24px; font-size: 14.5px; }
+  .round { text-align: center; color: #1d4e89; font-weight: 600; min-height: 24px; margin-bottom: 12px; }
+  a { color: #1d4e89; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AlertIQ Live Demo</h1>
+  <p>Federated intrusion detection running in your browser — learn together, share nothing raw</p>
+</header>
+<div class="bar"></div>
+<main>
+  <div class="controls">
+    <button id="trainBtn" onclick="runFederated()">▶ Run Federated Training (5 clients, 10 rounds)</button>
+    <button class="blue" id="scoreBtn" onclick="scoreTraffic()" disabled>Score Live Traffic</button>
+  </div>
+  <div class="round" id="roundInfo">Press the orange button to start. Each of the 5 IoT sites trains locally; only model updates travel to the FedAvg server.</div>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="stAcc">—</div><div class="lbl">Detection accuracy</div></div>
+    <div class="stat"><div class="num" id="stF1">—</div><div class="lbl">F1 score</div></div>
+    <div class="stat"><div class="num" id="stSize">1,096 B</div><div class="lbl">Model size</div></div>
+    <div class="stat"><div class="num" id="stComm">336 B</div><div class="lbl">Per client / round</div></div>
+  </div>
+
+  <table>
+    <thead><tr><th>#</th><th>Traffic flow</th><th>Packets/s</th><th>Bytes</th><th>Decision</th><th>Why — top reason (SHAP-style)</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="6" style="text-align:center;color:#5c6b7d">Train the model first, then score traffic.</td></tr></tbody>
+  </table>
+
+  <div class="note">
+    <b>Honest note:</b> this page is a browser demo of the AlertIQ idea — simulated IoT clients, FedAvg merging and explained alerts, running entirely in your browser with sample traffic patterns. The full research system (Python, scikit-learn, SHAP, Streamlit dashboard, CICIoT2023 dataset) is on
+    <a href="https://github.com/Priyanshu0209/alertiq-lef-ids">GitHub</a> and runs locally.
+  </div>
+</main>
+<script>
+// Tiny logistic model, 4 features: [packet_rate, byte_rate, syn_ratio, uniq_ports]
+const W0 = [0,0,0,0];
+let globalW = null;
+
+function sigmoid(z){ return 1/(1+Math.exp(-z)); }
+function randn(){ let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+
+// Sample flow generator: attack flows have high packet rate, high SYN ratio, many ports
+function genFlow(attack){
+  if(attack) return {x:[2.2+randn()*0.7, 1.4+randn()*0.8, 1.9+randn()*0.6, 1.6+randn()*0.7], y:1};
+  return {x:[-0.8+randn()*0.7, -0.4+randn()*0.8, -1.1+randn()*0.6, -0.9+randn()*0.7], y:0};
+}
+function genSet(n, attackRatio){
+  const s=[]; for(let i=0;i<n;i++) s.push(genFlow(Math.random()<attackRatio)); return s;
+}
+function trainLocal(data, w, epochs){
+  let W = w.slice();
+  for(let e=0;e<epochs;e++){
+    for(const d of data){
+      const z = W[0]*d.x[0]+W[1]*d.x[1]+W[2]*d.x[2]+W[3]*d.x[3];
+      const err = sigmoid(z) - d.y;
+      for(let j=0;j<4;j++) W[j] -= 0.05 * (err*d.x[j] + 0.001*W[j]);
+    }
+  }
+  return W;
+}
+function evaluate(W, data){
+  let tp=0,fp=0,tn=0,fn=0;
+  for(const d of data){
+    const z = W[0]*d.x[0]+W[1]*d.x[1]+W[2]*d.x[2]+W[3]*d.x[3];
+    const pred = sigmoid(z) > 0.5 ? 1 : 0;
+    if(pred&&d.y)tp++; else if(pred&&!d.y)fp++; else if(!pred&&d.y)fn++; else tn++;
+  }
+  const acc=(tp+tn)/data.length;
+  const prec=tp+fp?tp/(tp+fp):0, rec=tp+fn?tp/(tp+fn):0;
+  const f1=prec+rec?2*prec*rec/(prec+rec):0;
+  return {acc, f1};
+}
+
+async function runFederated(){
+  const btn=document.getElementById('trainBtn');
+  btn.disabled=true;
+  // 5 clients, each with its own private data slice (different attack mix = non-IID)
+  const clients=[0.25,0.35,0.45,0.55,0.65].map(r=>genSet(400,r));
+  const test=genSet(1000,0.45);
+  let W=W0.slice();
+  for(let round=1; round<=10; round++){
+    // local training at each site
+    const updates=clients.map(data=>trainLocal(data,W,3));
+    // FedAvg: weighted average of client models
+    W=[0,1,2,3].map(j=>updates.reduce((s,u)=>s+u[j],0)/updates.length);
+    const m=evaluate(W,test);
+    document.getElementById('roundInfo').textContent =
+      'Round '+round+'/10 — 5 sites trained locally, updates merged by FedAvg. Raw data never left any site.';
+    document.getElementById('stAcc').textContent=(m.acc*100).toFixed(1)+'%';
+    document.getElementById('stF1').textContent=m.f1.toFixed(3);
+    await new Promise(r=>setTimeout(r,420));
+  }
+  globalW=W;
+  document.getElementById('roundInfo').textContent =
+    'Training complete. Global model ready — now score live traffic and see every alert explain itself.';
+  document.getElementById('scoreBtn').disabled=false;
+  btn.disabled=false;
+  scoreTraffic();
+}
+
+const FEAT=['packet rate','byte rate','SYN ratio','unique ports'];
+function scoreTraffic(){
+  if(!globalW) return;
+  const flows=genSet(12,0.45);
+  const tb=document.getElementById('rows');
+  tb.innerHTML='';
+  flows.forEach((d,i)=>{
+    const contrib=[0,1,2,3].map(j=>globalW[j]*d.x[j]);
+    const z=contrib.reduce((a,b)=>a+b,0);
+    const p=sigmoid(z);
+    const attack=p>0.5;
+    const top=contrib.indexOf(Math.max(...contrib));
+    const pps=Math.max(1,Math.round(Math.exp(d.x[0])*120));
+    const bytes=Math.max(64,Math.round(Math.exp(d.x[1])*900));
+    const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+(i+1)+'</td><td>IoT flow '+(1000+i)+'</td><td>'+pps+'</td><td>'+bytes+'</td>'+
+      '<td class="'+(attack?'attack':'normal')+'">'+(attack?'⚠ ATTACK':'✓ Normal')+' ('+(p*100).toFixed(0)+'%)</td>'+
+      '<td class="why">'+(attack
+        ? 'High '+FEAT[top]+' pushed the decision towards attack'
+        : 'All features in normal range')+'</td>';
+    tb.appendChild(tr);
+  });
+}
+</script>
+</body>
+</html>
