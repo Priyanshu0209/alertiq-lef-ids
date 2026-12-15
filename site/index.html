@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlertIQ — Lightweight Explainable Federated Intrusion Detection for IoT Networks</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f7f9fc; color: #1a2a3d; }
+  header { background: #1d4e89; color: #fff; padding: 56px 20px 44px; text-align: center; }
+  header h1 { font-size: 52px; margin: 0 0 8px; }
+  header p { font-size: 19px; margin: 0 auto; max-width: 760px; line-height: 1.5; color: #dbe7f5; }
+  .bar { height: 5px; background: #e87c2e; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 20px 60px; }
+  h2 { color: #1d4e89; margin-top: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
+  .card { background: #fff; border: 1px solid #d7e1ec; border-left: 5px solid #2e6db4; border-radius: 10px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: #5c6b7d; line-height: 1.55; }
+  .orange { border-left-color: #e87c2e; }
+  .idea { background: #1d4e89; color: #fff; border-radius: 10px; padding: 26px; text-align: center; font-size: 22px; margin-top: 36px; }
+  .idea b { color: #ffb37a; }
+  code { background: #e3edf7; padding: 2px 7px; border-radius: 5px; font-size: 15px; }
+  pre { background: #10263f; color: #dbe7f5; padding: 18px; border-radius: 10px; overflow-x: auto; line-height: 1.6; }
+  a.btn { display: inline-block; background: #e87c2e; color: #fff; text-decoration: none; padding: 13px 26px; border-radius: 8px; font-weight: 600; margin-top: 22px; }
+  footer { text-align: center; color: #5c6b7d; padding: 26px 20px 44px; font-size: 15px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AlertIQ</h1>
+  <p>Lightweight Explainable Federated Intrusion Detection for IoT Networks</p>
+  <a class="btn" href="https://github.com/Priyanshu0209/alertiq-lef-ids">View Source Code on GitHub</a>
+</header>
+<div class="bar"></div>
+<main>
+  <h2>The Problem</h2>
+  <div class="grid">
+    <div class="card orange"><h3>Attacks are rising</h3><p>IoT devices like cameras, routers and smart appliances have weak security and default passwords. Attackers exploit them for DDoS floods, Mirai botnets and spoofing.</p></div>
+    <div class="card"><h3>Data cannot be shared</h3><p>Detection becomes stronger when many sites learn together, but raw traffic is private. Hospitals, factories and homes cannot send it to one central server.</p></div>
+    <div class="card"><h3>Alerts explain nothing</h3><p>Most detectors work like a black box: they raise an alert but never say why, so the analyst cannot tell a real attack from a false alarm.</p></div>
+  </div>
+
+  <div class="idea">Our idea in one line: <b>learn together, share nothing raw.</b></div>
+
+  <h2>How It Works</h2>
+  <div class="grid">
+    <div class="card"><h3>Train where the data lives</h3><p>Each site trains a small model locally on its own traffic. Private data never leaves the premises.</p></div>
+    <div class="card orange"><h3>Merge with FedAvg</h3><p>Each site sends only what its model learned — a small numeric update. The server combines all updates by weighted averaging into one stronger global model.</p></div>
+    <div class="card"><h3>Lightweight by design</h3><p>The model is only a few kilobytes, so it fits on small gateway devices and its update is cheap to send every round.</p></div>
+    <div class="card"><h3>Every alert explains itself</h3><p>With SHAP-based explanations, each alert lists the traffic features that pushed the decision towards "attack", in plain language.</p></div>
+  </div>
+
+  <h2>Technology</h2>
+  <p>Python &middot; scikit-learn &middot; FedAvg federated learning &middot; SHAP explainability &middot; Streamlit dashboard &middot; CICIoT2023 dataset</p>
+
+  <h2>Run It Yourself</h2>
+  <pre>git clone https://github.com/Priyanshu0209/alertiq-lef-ids.git
+cd alertiq-lef-ids
+bash setup_and_run.sh
+source venv/bin/activate &amp;&amp; streamlit run dashboard_pro.py</pre>
+  <p>The interactive dashboard runs locally with Streamlit. This page is the project showcase; the full code, experiments and results are on GitHub.</p>
+</main>
+<footer>
+  MCA Mini Project, Group B10 &middot; Priyanshu Pal &amp; Shristi Pal<br>
+  Department of Computer Application, Chhatrapati Shahu Ji Maharaj University, Kanpur
+</footer>
+</body>
+</html>
