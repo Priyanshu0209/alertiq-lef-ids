@@ -1,0 +1,48 @@
+{
+  "sigma_0.0": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "sigma_0.001": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "sigma_0.005": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "sigma_0.01": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "sigma_0.02": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "sigma_0.05": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "sigma_0.1": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.977
+  },
+  "sigma_0.25": {
+    "f1": 0.9856,
+    "fpr": 0.00632,
+    "recall": 0.9778
+  },
+  "sigma_0.5": {
+    "f1": 0.9368,
+    "fpr": 0.08294,
+    "recall": 0.9541
+  },
+  "note": "Gaussian noise added to the aggregated update each round after clipping the update norm to 1.0. sigma is the noise multiplier; formal epsilon accounting (RDP/moments accountant) is NOT performed, so no (epsilon, delta)-DP claim is made."
+}

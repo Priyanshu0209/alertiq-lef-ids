@@ -1,0 +1,93 @@
+{
+  "seeds": [
+    42,
+    1,
+    7,
+    123,
+    2024
+  ],
+  "summary_mean_std": {
+    "ciciot2023_200k": {
+      "centralized_f1": {
+        "mean": 0.988,
+        "std": 0.0004
+      },
+      "federated_f1": {
+        "mean": 0.9876,
+        "std": 0.0005
+      }
+    },
+    "synthetic_demo": {
+      "centralized_f1": {
+        "mean": 0.9591,
+        "std": 0.0017
+      },
+      "federated_f1": {
+        "mean": 0.9585,
+        "std": 0.0017
+      }
+    }
+  },
+  "runs": [
+    {
+      "dataset": "synthetic_demo",
+      "seed": 42,
+      "centralized_f1": 0.9598,
+      "federated_f1": 0.9594
+    },
+    {
+      "dataset": "synthetic_demo",
+      "seed": 1,
+      "centralized_f1": 0.9596,
+      "federated_f1": 0.9591
+    },
+    {
+      "dataset": "synthetic_demo",
+      "seed": 7,
+      "centralized_f1": 0.9612,
+      "federated_f1": 0.9603
+    },
+    {
+      "dataset": "synthetic_demo",
+      "seed": 123,
+      "centralized_f1": 0.958,
+      "federated_f1": 0.958
+    },
+    {
+      "dataset": "synthetic_demo",
+      "seed": 2024,
+      "centralized_f1": 0.9568,
+      "federated_f1": 0.9559
+    },
+    {
+      "dataset": "ciciot2023_200k",
+      "seed": 42,
+      "centralized_f1": 0.9884,
+      "federated_f1": 0.9878
+    },
+    {
+      "dataset": "ciciot2023_200k",
+      "seed": 1,
+      "centralized_f1": 0.9885,
+      "federated_f1": 0.9884
+    },
+    {
+      "dataset": "ciciot2023_200k",
+      "seed": 7,
+      "centralized_f1": 0.9876,
+      "federated_f1": 0.9874
+    },
+    {
+      "dataset": "ciciot2023_200k",
+      "seed": 123,
+      "centralized_f1": 0.9877,
+      "federated_f1": 0.9876
+    },
+    {
+      "dataset": "ciciot2023_200k",
+      "seed": 2024,
+      "centralized_f1": 0.9879,
+      "federated_f1": 0.9869
+    }
+  ]
+}

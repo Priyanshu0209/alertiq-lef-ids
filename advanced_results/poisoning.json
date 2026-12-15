@@ -1,0 +1,28 @@
+{
+  "clean_fedavg": {
+    "f1": 0.9883,
+    "fpr": 8e-05,
+    "recall": 0.9769
+  },
+  "flip_1_of_5_fedavg": {
+    "f1": 0.988,
+    "fpr": 0.00088,
+    "recall": 0.9772
+  },
+  "flip_2_of_5_fedavg": {
+    "f1": 0.967,
+    "fpr": 0.04531,
+    "recall": 0.9785
+  },
+  "flip_2_of_5_median": {
+    "f1": 0.9832,
+    "fpr": 0.01137,
+    "recall": 0.9779
+  },
+  "flip_2_of_5_krum": {
+    "f1": 0.9557,
+    "fpr": 0.07029,
+    "recall": 0.9794
+  },
+  "note": "Label-flipping: malicious clients train on inverted labels every round. CICIoT2023 100k subset, IID, 10 rounds."
+}

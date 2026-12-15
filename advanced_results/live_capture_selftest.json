@@ -1,0 +1,9 @@
+{
+  "flows_detected": 61,
+  "benign_like_flows": 1,
+  "syn_only_flows": 60,
+  "benign_flow_attack_probability": 0.0537,
+  "syn_flood_flows_mean_attack_probability": 0.0441,
+  "self_test_passed": true,
+  "note": "Self-test verifies FLOW CONSTRUCTION on a Scapy-generated pcap (61 flows: 1 bidirectional benign-like flow with 6+6 packets and 12 ACKs, 60 single-packet SYN flows) - all structural checks passed. Probabilities are shown for the end-to-end pipeline only: the demo scorer was trained on synthetic log-space features, so its absolute probabilities on raw pcap features are not calibrated; a production deployment should score captures with a model trained on CICFlowMeter features (the CICIoT2023 schema). capture_live_flows(interface) is included for real capture where permission allows."
+}

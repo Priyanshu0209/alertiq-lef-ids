@@ -1,0 +1,608 @@
+{
+  "data_source": "real CSV: data/ciciot2023_balanced_200k.csv",
+  "n_rows": 200000,
+  "features": [
+    "Header_Length",
+    "Protocol Type",
+    "Time_To_Live",
+    "Rate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "rst_count",
+    "HTTP",
+    "HTTPS",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "TCP",
+    "UDP",
+    "DHCP",
+    "ARP",
+    "ICMP",
+    "IGMP",
+    "IPv",
+    "LLC",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size",
+    "IAT",
+    "Number",
+    "Variance"
+  ],
+  "multi_seed": {
+    "seeds": [
+      42,
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Same 75/25 stratified split protocol as run_experiments.py; Random Forest not repeated per seed (single-seed F1 0.9909 in real_run).",
+    "centralized": {
+      "f1": {
+        "mean": 0.9877,
+        "std": 0.0006,
+        "values": [
+          0.9882,
+          0.9881,
+          0.987,
+          0.9871,
+          0.988
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.9878,
+        "std": 0.0006,
+        "values": [
+          0.9883,
+          0.9882,
+          0.9871,
+          0.9873,
+          0.9881
+        ]
+      },
+      "fpr": {
+        "mean": 0.0008,
+        "std": 0.0007,
+        "values": [
+          0.0006,
+          0.001,
+          0.0019,
+          0.0002,
+          0.0001
+        ]
+      },
+      "roc_auc": {
+        "mean": 0.9929,
+        "std": 0.0006,
+        "values": [
+          0.993,
+          0.9935,
+          0.9924,
+          0.9923,
+          0.9934
+        ]
+      },
+      "accuracy": {
+        "mean": 0.9878,
+        "std": 0.0006,
+        "values": [
+          0.9883,
+          0.9882,
+          0.9871,
+          0.9873,
+          0.9881
+        ]
+      }
+    },
+    "federated_iid": {
+      "f1": {
+        "mean": 0.9878,
+        "std": 0.0005,
+        "values": [
+          0.9878,
+          0.9884,
+          0.9879,
+          0.987,
+          0.988
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.988,
+        "std": 0.0005,
+        "values": [
+          0.9879,
+          0.9886,
+          0.988,
+          0.9872,
+          0.9881
+        ]
+      },
+      "fpr": {
+        "mean": 0.0003,
+        "std": 0.0005,
+        "values": [
+          0.0011,
+          0.0001,
+          0.0,
+          0.0004,
+          0.0
+        ]
+      },
+      "roc_auc": {
+        "mean": 0.992,
+        "std": 0.0006,
+        "values": [
+          0.9916,
+          0.9924,
+          0.9923,
+          0.9912,
+          0.9925
+        ]
+      },
+      "accuracy": {
+        "mean": 0.988,
+        "std": 0.0005,
+        "values": [
+          0.9879,
+          0.9886,
+          0.988,
+          0.9872,
+          0.9881
+        ]
+      }
+    },
+    "federated_noniid": {
+      "f1": {
+        "mean": 0.9876,
+        "std": 0.0006,
+        "values": [
+          0.9878,
+          0.9884,
+          0.988,
+          0.9871,
+          0.9869
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.9878,
+        "std": 0.0006,
+        "values": [
+          0.9879,
+          0.9886,
+          0.9881,
+          0.9873,
+          0.987
+        ]
+      },
+      "fpr": {
+        "mean": 0.0007,
+        "std": 0.0009,
+        "values": [
+          0.0012,
+          0.0001,
+          0.0,
+          0.0002,
+          0.0021
+        ]
+      },
+      "roc_auc": {
+        "mean": 0.9916,
+        "std": 0.0009,
+        "values": [
+          0.992,
+          0.9918,
+          0.9925,
+          0.9915,
+          0.9901
+        ]
+      },
+      "accuracy": {
+        "mean": 0.9878,
+        "std": 0.0006,
+        "values": [
+          0.9879,
+          0.9886,
+          0.9881,
+          0.9873,
+          0.987
+        ]
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "centralized_f1": 0.9882,
+        "federated_iid_f1": 0.9878,
+        "federated_noniid_f1": 0.9878
+      },
+      {
+        "seed": 1,
+        "centralized_f1": 0.9881,
+        "federated_iid_f1": 0.9884,
+        "federated_noniid_f1": 0.9884
+      },
+      {
+        "seed": 2,
+        "centralized_f1": 0.987,
+        "federated_iid_f1": 0.9879,
+        "federated_noniid_f1": 0.988
+      },
+      {
+        "seed": 3,
+        "centralized_f1": 0.9871,
+        "federated_iid_f1": 0.987,
+        "federated_noniid_f1": 0.9871
+      },
+      {
+        "seed": 4,
+        "centralized_f1": 0.988,
+        "federated_iid_f1": 0.988,
+        "federated_noniid_f1": 0.9869
+      }
+    ]
+  },
+  "multi_class": {
+    "classes": [
+      "Benign",
+      "DDoS",
+      "DoS",
+      "Recon",
+      "BruteForce",
+      "Spoofing",
+      "Mirai",
+      "Web"
+    ],
+    "note": "Web (52 rows) and BruteForce (29 rows) are extremely rare in the balanced 200k subset, so their test recall is noisy (test support 13 and 7). Do not over-claim on those two classes.",
+    "centralized": {
+      "accuracy": 0.9078,
+      "macro_f1": 0.4417,
+      "per_class_recall": {
+        "Benign": 0.9998,
+        "DDoS": 0.9755,
+        "DoS": 0.1898,
+        "Recon": 0.2203,
+        "BruteForce": 0.0,
+        "Spoofing": 0.0037,
+        "Mirai": 0.9734,
+        "Web": 0.0
+      },
+      "per_class_support_test": {
+        "Benign": 25000,
+        "DDoS": 18552,
+        "DoS": 4372,
+        "Recon": 354,
+        "BruteForce": 9,
+        "Spoofing": 272,
+        "Mirai": 1428,
+        "Web": 13
+      },
+      "confusion_matrix": [
+        [
+          24994,
+          4,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          18098,
+          449,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          3539,
+          830,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          276,
+          0,
+          0,
+          78,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          271,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          14,
+          19,
+          0,
+          0,
+          0,
+          1390,
+          0
+        ],
+        [
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "model_size_bytes": 3587
+    },
+    "federated_iid": {
+      "accuracy": 0.9019,
+      "macro_f1": 0.4469,
+      "per_class_recall": {
+        "Benign": 1.0,
+        "DDoS": 0.9362,
+        "DoS": 0.282,
+        "Recon": 0.2203,
+        "BruteForce": 0.0,
+        "Spoofing": 0.0,
+        "Mirai": 0.9916,
+        "Web": 0.0
+      },
+      "confusion_matrix": [
+        [
+          24999,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          17368,
+          1155,
+          22,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          2,
+          3128,
+          1233,
+          4,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          276,
+          0,
+          0,
+          78,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          272,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          5,
+          0,
+          0,
+          0,
+          1416,
+          0
+        ],
+        [
+          13,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "model_size_bytes": 3587,
+      "communication_bytes_total": 256000
+    }
+  },
+  "threshold_calibration": {
+    "model": "Federated IID binary, seed 42",
+    "sweep": [
+      {
+        "threshold": 0.1,
+        "f1": 0.9866,
+        "recall": 0.9793,
+        "fpr": 0.0058
+      },
+      {
+        "threshold": 0.15,
+        "f1": 0.9876,
+        "recall": 0.9784,
+        "fpr": 0.0029
+      },
+      {
+        "threshold": 0.2,
+        "f1": 0.9877,
+        "recall": 0.9776,
+        "fpr": 0.002
+      },
+      {
+        "threshold": 0.25,
+        "f1": 0.9877,
+        "recall": 0.9773,
+        "fpr": 0.0016
+      },
+      {
+        "threshold": 0.3,
+        "f1": 0.9877,
+        "recall": 0.9771,
+        "fpr": 0.0014
+      },
+      {
+        "threshold": 0.35,
+        "f1": 0.9878,
+        "recall": 0.9771,
+        "fpr": 0.0012
+      },
+      {
+        "threshold": 0.4,
+        "f1": 0.9878,
+        "recall": 0.977,
+        "fpr": 0.0012
+      },
+      {
+        "threshold": 0.45,
+        "f1": 0.9878,
+        "recall": 0.977,
+        "fpr": 0.0012
+      },
+      {
+        "threshold": 0.5,
+        "f1": 0.9878,
+        "recall": 0.977,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.55,
+        "f1": 0.9878,
+        "recall": 0.977,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.6,
+        "f1": 0.9877,
+        "recall": 0.9769,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.65,
+        "f1": 0.9877,
+        "recall": 0.9768,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.7,
+        "f1": 0.9877,
+        "recall": 0.9767,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.75,
+        "f1": 0.9876,
+        "recall": 0.9766,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.8,
+        "f1": 0.9876,
+        "recall": 0.9765,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.85,
+        "f1": 0.9875,
+        "recall": 0.9764,
+        "fpr": 0.0011
+      },
+      {
+        "threshold": 0.9,
+        "f1": 0.9874,
+        "recall": 0.9761,
+        "fpr": 0.0011
+      }
+    ],
+    "best_f1_threshold": {
+      "threshold": 0.35,
+      "f1": 0.9878,
+      "recall": 0.9771,
+      "fpr": 0.0012
+    },
+    "at_0.5": {
+      "threshold": 0.5,
+      "f1": 0.9878,
+      "recall": 0.977,
+      "fpr": 0.0011
+    },
+    "platt_calibration": {
+      "brier_before": 0.0111,
+      "brier_after": 0.0111,
+      "note": "Platt (logistic) fitted on half the test set, evaluated on the other half."
+    }
+  },
+  "explanation_stability": {
+    "n_flows": 30,
+    "n_local_models": 5,
+    "mean_top5_jaccard_global_vs_local": 0.6125,
+    "mean_top5_overlap_out_of_5": 3.65,
+    "note": "Jaccard of top-5 linear-contribution features, global federated model vs each local client model, on the 30 highest-probability attack test flows."
+  },
+  "total_seconds": 49.7
+}

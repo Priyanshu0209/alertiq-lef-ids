@@ -1,0 +1,30 @@
+{
+  "shap_vs_coef_spearman": 0.7597,
+  "federated_aggregated_vs_global_shap_spearman": 0.9968,
+  "top10_overlap_federated_vs_global": 10,
+  "global_top10_shap": [
+    "Number",
+    "ack_flag_number",
+    "Std",
+    "HTTPS",
+    "Max",
+    "syn_flag_number",
+    "Tot sum",
+    "Variance",
+    "rst_flag_number",
+    "UDP"
+  ],
+  "federated_aggregated_top10": [
+    "Number",
+    "ack_flag_number",
+    "Std",
+    "HTTPS",
+    "Max",
+    "syn_flag_number",
+    "Tot sum",
+    "rst_flag_number",
+    "Variance",
+    "UDP"
+  ],
+  "note": "LinearExplainer (exact for linear models); client shards summarised locally, only mean|SHAP| vectors shared."
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "test_index": 15052,
+    "true_label": 1,
+    "category": "RECON-HOSTDISCOVERY",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 2.673,
+    "top_features": [
+      {
+        "feature": "Telnet",
+        "value": 104.862,
+        "contribution": 62.43,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "SMTP",
+        "value": 713.798,
+        "contribution": 48.344,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Number",
+        "value": -0.973,
+        "contribution": -4.373,
+        "direction": "towards_benign"
+      },
+      {
+        "feature": "rst_flag_number",
+        "value": 1.689,
+        "contribution": 2.594,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "syn_flag_number",
+        "value": 1.595,
+        "contribution": 1.905,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 9272,
+    "true_label": 1,
+    "category": "RECON-HOSTDISCOVERY",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 2.673,
+    "top_features": [
+      {
+        "feature": "Telnet",
+        "value": 104.862,
+        "contribution": 62.43,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Number",
+        "value": -0.973,
+        "contribution": -4.373,
+        "direction": "towards_benign"
+      },
+      {
+        "feature": "rst_flag_number",
+        "value": 1.689,
+        "contribution": 2.594,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "syn_flag_number",
+        "value": 1.264,
+        "contribution": 1.51,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Tot sum",
+        "value": -0.576,
+        "contribution": -0.88,
+        "direction": "towards_benign"
+      }
+    ]
+  },
+  {
+    "test_index": 33436,
+    "true_label": 1,
+    "category": "DDOS-RSTFINFLOOD",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 2.673,
+    "top_features": [
+      {
+        "feature": "rst_flag_number",
+        "value": 4.571,
+        "contribution": 7.022,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Telnet",
+        "value": 10.478,
+        "contribution": 6.238,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Number",
+        "value": 1.028,
+        "contribution": 4.62,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "fin_flag_number",
+        "value": 4.595,
+        "contribution": 2.348,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "IRC",
+        "value": 4.343,
+        "contribution": 1.988,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 32656,
+    "true_label": 1,
+    "category": "DDOS-RSTFINFLOOD",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 2.673,
+    "top_features": [
+      {
+        "feature": "rst_flag_number",
+        "value": 4.571,
+        "contribution": 7.022,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Telnet",
+        "value": 10.478,
+        "contribution": 6.238,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Number",
+        "value": 1.028,
+        "contribution": 4.62,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "fin_flag_number",
+        "value": 4.595,
+        "contribution": 2.348,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "IRC",
+        "value": 4.343,
+        "contribution": 1.988,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 7703,
+    "true_label": 1,
+    "category": "DDOS-RSTFINFLOOD",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 2.673,
+    "top_features": [
+      {
+        "feature": "rst_flag_number",
+        "value": 4.571,
+        "contribution": 7.022,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Telnet",
+        "value": 10.478,
+        "contribution": 6.238,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "Number",
+        "value": 1.028,
+        "contribution": 4.62,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "fin_flag_number",
+        "value": 4.595,
+        "contribution": 2.348,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "IRC",
+        "value": 4.343,
+        "contribution": 1.988,
+        "direction": "towards_attack"
+      }
+    ]
+  }
+]

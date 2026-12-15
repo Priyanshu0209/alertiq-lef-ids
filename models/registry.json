@@ -1,0 +1,19 @@
+{
+  "generated": "2026-11-12",
+  "models": [
+    {
+      "name": "lef-ids-global-synthetic",
+      "file": "models/global_model.joblib",
+      "type": "federated_logistic",
+      "trained_on": "synthetic demo (20k)",
+      "metrics_file": "results/metrics.json"
+    },
+    {
+      "name": "lef-ids-global-ciciot2023",
+      "file": "real_run/models/global_model.joblib",
+      "type": "federated_logistic",
+      "trained_on": "CICIoT2023 balanced 200k subset",
+      "metrics_file": "real_run/results/metrics.json"
+    }
+  ]
+}

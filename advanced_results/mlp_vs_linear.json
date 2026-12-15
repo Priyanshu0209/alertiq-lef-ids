@@ -1,0 +1,14 @@
+{
+  "dataset": "CICIoT2023 60k subset, IID, MLP 8 rounds / linear 10 rounds",
+  "mlp_32": {
+    "f1": 0.9882,
+    "n_parameters": 1313,
+    "model_size_bytes": 49357,
+    "comm_bytes_total": 840320
+  },
+  "linear": {
+    "f1": 0.9882,
+    "model_size_bytes": 1251,
+    "comm_bytes_total": 32000
+  }
+}

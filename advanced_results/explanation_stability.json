@@ -1,0 +1,15 @@
+{
+  "coef_spearman_pairwise": {
+    "1 vs 42": 0.9056,
+    "1 vs 7": 0.9522,
+    "7 vs 42": 0.9208
+  },
+  "top10_jaccard_pairwise": {
+    "1 vs 42": 0.8182,
+    "1 vs 7": 0.8182,
+    "7 vs 42": 1.0
+  },
+  "top1_feature_agreement_on_300_attack_flows": 0.9767,
+  "mean_top5_jaccard_per_flow": 0.8451,
+  "note": "Same data split (seed 42); only client partition/training seed varies."
+}

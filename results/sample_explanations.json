@@ -1,0 +1,202 @@
+[
+  {
+    "test_index": 24,
+    "true_label": 1,
+    "category": "Recon",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 3.354,
+    "top_features": [
+      {
+        "feature": "syn_flag_count",
+        "value": 6.309,
+        "contribution": 39.268,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "rst_flag_count",
+        "value": -0.392,
+        "contribution": -1.676,
+        "direction": "towards_benign"
+      },
+      {
+        "feature": "total_bwd_packets",
+        "value": 1.866,
+        "contribution": 1.665,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "flow_duration",
+        "value": -2.124,
+        "contribution": -1.533,
+        "direction": "towards_benign"
+      },
+      {
+        "feature": "flow_iat_std",
+        "value": 1.143,
+        "contribution": 0.761,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 4892,
+    "true_label": 1,
+    "category": "DDoS",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 3.354,
+    "top_features": [
+      {
+        "feature": "syn_flag_count",
+        "value": 3.722,
+        "contribution": 23.167,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "rst_flag_count",
+        "value": 2.834,
+        "contribution": 12.103,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_fwd_packets",
+        "value": 2.463,
+        "contribution": 2.678,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_len_fwd_packets",
+        "value": 1.682,
+        "contribution": 1.76,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "flow_packets_per_sec",
+        "value": 1.85,
+        "contribution": 1.582,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 121,
+    "true_label": 1,
+    "category": "DDoS",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 3.354,
+    "top_features": [
+      {
+        "feature": "syn_flag_count",
+        "value": 4.585,
+        "contribution": 28.534,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "rst_flag_count",
+        "value": 2.834,
+        "contribution": 12.103,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_fwd_packets",
+        "value": 2.244,
+        "contribution": 2.44,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "fwd_iat_mean",
+        "value": -3.507,
+        "contribution": 1.917,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_len_fwd_packets",
+        "value": 1.138,
+        "contribution": 1.191,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 1616,
+    "true_label": 1,
+    "category": "Mirai",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 3.354,
+    "top_features": [
+      {
+        "feature": "rst_flag_count",
+        "value": 4.447,
+        "contribution": 18.993,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "syn_flag_count",
+        "value": 1.998,
+        "contribution": 12.432,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "flow_packets_per_sec",
+        "value": 1.599,
+        "contribution": 1.368,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_len_fwd_packets",
+        "value": 1.007,
+        "contribution": 1.053,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "flow_iat_std",
+        "value": 1.165,
+        "contribution": 0.775,
+        "direction": "towards_attack"
+      }
+    ]
+  },
+  {
+    "test_index": 1519,
+    "true_label": 1,
+    "category": "DDoS",
+    "attack_probability": 1.0,
+    "method": "linear_contribution (exact for logistic model)",
+    "intercept": 3.354,
+    "top_features": [
+      {
+        "feature": "syn_flag_count",
+        "value": 2.86,
+        "contribution": 17.799,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "rst_flag_count",
+        "value": 2.834,
+        "contribution": 12.103,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_fwd_packets",
+        "value": 2.011,
+        "contribution": 2.187,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_len_fwd_packets",
+        "value": 1.737,
+        "contribution": 1.818,
+        "direction": "towards_attack"
+      },
+      {
+        "feature": "total_bwd_packets",
+        "value": 1.948,
+        "contribution": 1.739,
+        "direction": "towards_attack"
+      }
+    ]
+  }
+]

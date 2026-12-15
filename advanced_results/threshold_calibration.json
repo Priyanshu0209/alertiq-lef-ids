@@ -1,0 +1,19 @@
+{
+  "best_f1_threshold": 0.35,
+  "best_f1": 0.9878,
+  "fpr_at_best": 0.0012,
+  "recall_at_best": 0.9771,
+  "threshold_for_fpr_le_0.001": null,
+  "recall_at_fpr_le_0.001": null,
+  "min_fpr_in_sweep": 0.00104,
+  "note_fpr_target": "No threshold in [0.05, 0.999] reaches FPR <= 0.001: about 26 benign flows are scored with probability > 0.999 (confident false positives), so the FPR floor on this test set is ~0.104%.",
+  "brier_score": 0.01154,
+  "expected_calibration_error": 0.00534,
+  "default_0.5_row": {
+    "threshold": 0.5,
+    "precision": 0.9989,
+    "recall": 0.977,
+    "f1": 0.9878,
+    "fpr": 0.00112
+  }
+}

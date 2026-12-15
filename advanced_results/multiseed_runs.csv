@@ -1,0 +1,11 @@
+dataset,seed,centralized_f1,federated_f1
+synthetic_demo,42,0.9598,0.9594
+synthetic_demo,1,0.9596,0.9591
+synthetic_demo,7,0.9612,0.9603
+synthetic_demo,123,0.958,0.958
+synthetic_demo,2024,0.9568,0.9559
+ciciot2023_200k,42,0.9884,0.9878
+ciciot2023_200k,1,0.9885,0.9884
+ciciot2023_200k,7,0.9876,0.9874
+ciciot2023_200k,123,0.9877,0.9876
+ciciot2023_200k,2024,0.9879,0.9869

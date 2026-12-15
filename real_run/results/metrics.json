@@ -1,0 +1,315 @@
+{
+  "data_source": "real CSV: data/ciciot2023_balanced_200k.csv",
+  "seed": 42,
+  "n_rows": 200000,
+  "attack_ratio": 0.5,
+  "features": [
+    "Header_Length",
+    "Protocol Type",
+    "Time_To_Live",
+    "Rate",
+    "fin_flag_number",
+    "syn_flag_number",
+    "rst_flag_number",
+    "psh_flag_number",
+    "ack_flag_number",
+    "ece_flag_number",
+    "cwr_flag_number",
+    "ack_count",
+    "syn_count",
+    "fin_count",
+    "rst_count",
+    "HTTP",
+    "HTTPS",
+    "DNS",
+    "Telnet",
+    "SMTP",
+    "SSH",
+    "IRC",
+    "TCP",
+    "UDP",
+    "DHCP",
+    "ARP",
+    "ICMP",
+    "IGMP",
+    "IPv",
+    "LLC",
+    "Tot sum",
+    "Min",
+    "Max",
+    "AVG",
+    "Std",
+    "Tot size",
+    "IAT",
+    "Number",
+    "Variance"
+  ],
+  "top10_features": [
+    "Number",
+    "rst_flag_number",
+    "Tot sum",
+    "Variance",
+    "ack_flag_number",
+    "syn_flag_number",
+    "ece_flag_number",
+    "Std",
+    "Max",
+    "HTTPS"
+  ],
+  "results": [
+    {
+      "model": "Centralized Logistic (SGD)",
+      "accuracy": 0.9883,
+      "precision": 0.9993,
+      "recall_attack": 0.9773,
+      "f1": 0.9882,
+      "macro_f1": 0.9883,
+      "fpr": 0.0006,
+      "roc_auc": 0.993,
+      "pr_auc": 0.9954,
+      "confusion_matrix": [
+        [
+          24984,
+          16
+        ],
+        [
+          568,
+          24432
+        ]
+      ],
+      "model_size_bytes": 1251,
+      "inference_latency_ms_per_sample": 0.0,
+      "n_features": 39
+    },
+    {
+      "model": "Centralized Random Forest (reference)",
+      "accuracy": 0.991,
+      "precision": 0.9999,
+      "recall_attack": 0.9821,
+      "f1": 0.9909,
+      "macro_f1": 0.991,
+      "fpr": 0.0001,
+      "roc_auc": 0.9963,
+      "pr_auc": 0.9975,
+      "confusion_matrix": [
+        [
+          24997,
+          3
+        ],
+        [
+          447,
+          24553
+        ]
+      ],
+      "model_size_bytes": 1451163,
+      "inference_latency_ms_per_sample": 0.0011,
+      "n_features": 39
+    },
+    {
+      "model": "Local-only (avg of 5 clients)",
+      "accuracy": 0.988,
+      "precision": 0.9987,
+      "recall_attack": 0.9773,
+      "f1": 0.9879,
+      "macro_f1": 0.988,
+      "fpr": 0.0013,
+      "roc_auc": 0.9931,
+      "pr_auc": 0.9954,
+      "confusion_matrix": [
+        [
+          24998,
+          2
+        ],
+        [
+          574,
+          24426
+        ]
+      ],
+      "model_size_bytes": 1251,
+      "inference_latency_ms_per_sample": 0.0001,
+      "n_features": 39
+    },
+    {
+      "model": "Federated IID (5 clients, 10 rounds)",
+      "accuracy": 0.9879,
+      "precision": 0.9989,
+      "recall_attack": 0.977,
+      "f1": 0.9878,
+      "macro_f1": 0.9879,
+      "fpr": 0.0011,
+      "roc_auc": 0.9916,
+      "pr_auc": 0.993,
+      "confusion_matrix": [
+        [
+          24972,
+          28
+        ],
+        [
+          575,
+          24425
+        ]
+      ],
+      "model_size_bytes": 1251,
+      "inference_latency_ms_per_sample": 0.0,
+      "n_features": 39,
+      "communication_bytes_total": 32000,
+      "bytes_per_client_per_round": 640
+    },
+    {
+      "model": "Federated non-IID (5 clients, 10 rounds)",
+      "accuracy": 0.9879,
+      "precision": 0.9988,
+      "recall_attack": 0.977,
+      "f1": 0.9878,
+      "macro_f1": 0.9879,
+      "fpr": 0.0012,
+      "roc_auc": 0.992,
+      "pr_auc": 0.9939,
+      "confusion_matrix": [
+        [
+          24971,
+          29
+        ],
+        [
+          575,
+          24425
+        ]
+      ],
+      "model_size_bytes": 1251,
+      "inference_latency_ms_per_sample": 0.0,
+      "n_features": 39,
+      "communication_bytes_total": 32000,
+      "bytes_per_client_per_round": 640
+    },
+    {
+      "model": "Federated IID (3 clients, 10 rounds)",
+      "accuracy": 0.9878,
+      "precision": 0.9984,
+      "recall_attack": 0.9771,
+      "f1": 0.9876,
+      "macro_f1": 0.9878,
+      "fpr": 0.0016,
+      "roc_auc": 0.9918,
+      "pr_auc": 0.9948,
+      "confusion_matrix": [
+        [
+          24960,
+          40
+        ],
+        [
+          572,
+          24428
+        ]
+      ],
+      "model_size_bytes": 1251,
+      "inference_latency_ms_per_sample": 0.0,
+      "n_features": 39,
+      "communication_bytes_total": 19200,
+      "bytes_per_client_per_round": 640
+    },
+    {
+      "model": "Federated IID (10 clients, 10 rounds)",
+      "accuracy": 0.9883,
+      "precision": 0.9998,
+      "recall_attack": 0.9768,
+      "f1": 0.9882,
+      "macro_f1": 0.9883,
+      "fpr": 0.0002,
+      "roc_auc": 0.9928,
+      "pr_auc": 0.9953,
+      "confusion_matrix": [
+        [
+          24996,
+          4
+        ],
+        [
+          579,
+          24421
+        ]
+      ],
+      "model_size_bytes": 1251,
+      "inference_latency_ms_per_sample": 0.0,
+      "n_features": 39,
+      "communication_bytes_total": 64000,
+      "bytes_per_client_per_round": 640
+    },
+    {
+      "model": "Federated IID - top 10 features only",
+      "accuracy": 0.9883,
+      "precision": 1.0,
+      "recall_attack": 0.9767,
+      "f1": 0.9882,
+      "macro_f1": 0.9883,
+      "fpr": 0.0,
+      "roc_auc": 0.9928,
+      "pr_auc": 0.9953,
+      "confusion_matrix": [
+        [
+          24999,
+          1
+        ],
+        [
+          582,
+          24418
+        ]
+      ],
+      "model_size_bytes": 1016,
+      "inference_latency_ms_per_sample": 0.0002,
+      "n_features": 10,
+      "communication_bytes_total": 8800
+    }
+  ],
+  "federated_rounds_history": [
+    {
+      "round": 1,
+      "clients": 5,
+      "bytes_cumulative": 3200
+    },
+    {
+      "round": 2,
+      "clients": 5,
+      "bytes_cumulative": 6400
+    },
+    {
+      "round": 3,
+      "clients": 5,
+      "bytes_cumulative": 9600
+    },
+    {
+      "round": 4,
+      "clients": 5,
+      "bytes_cumulative": 12800
+    },
+    {
+      "round": 5,
+      "clients": 5,
+      "bytes_cumulative": 16000
+    },
+    {
+      "round": 6,
+      "clients": 5,
+      "bytes_cumulative": 19200
+    },
+    {
+      "round": 7,
+      "clients": 5,
+      "bytes_cumulative": 22400
+    },
+    {
+      "round": 8,
+      "clients": 5,
+      "bytes_cumulative": 25600
+    },
+    {
+      "round": 9,
+      "clients": 5,
+      "bytes_cumulative": 28800
+    },
+    {
+      "round": 10,
+      "clients": 5,
+      "bytes_cumulative": 32000
+    }
+  ],
+  "total_experiment_seconds": 23.4
+}

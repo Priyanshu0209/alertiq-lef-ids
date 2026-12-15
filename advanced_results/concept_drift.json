@@ -1,0 +1,41 @@
+{
+  "windows": [
+    {
+      "window": 0,
+      "attack_ratio": 0.3,
+      "frozen_f1": 0.9428,
+      "continual_f1": 0.9428
+    },
+    {
+      "window": 1,
+      "attack_ratio": 0.34,
+      "frozen_f1": 0.9475,
+      "continual_f1": 0.9466
+    },
+    {
+      "window": 2,
+      "attack_ratio": 0.38,
+      "frozen_f1": 0.9395,
+      "continual_f1": 0.9491
+    },
+    {
+      "window": 3,
+      "attack_ratio": 0.42,
+      "frozen_f1": 0.9304,
+      "continual_f1": 0.9467
+    },
+    {
+      "window": 4,
+      "attack_ratio": 0.46,
+      "frozen_f1": 0.941,
+      "continual_f1": 0.9675
+    },
+    {
+      "window": 5,
+      "attack_ratio": 0.5,
+      "frozen_f1": 0.9298,
+      "continual_f1": 0.9758
+    }
+  ],
+  "note": "SIMULATION on synthetic demo data: attack flows' rate features shift -0.25 (log space) per window towards benign-like rates and attack share rises 30%->50%. Frozen = window-0 model never updated; continual = model retrained on each window's own training data (6 FedAvg rounds)."
+}

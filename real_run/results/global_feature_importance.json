@@ -1,0 +1,158 @@
+[
+  {
+    "feature": "Number",
+    "abs_coef": 4.494
+  },
+  {
+    "feature": "rst_flag_number",
+    "abs_coef": 1.536
+  },
+  {
+    "feature": "Tot sum",
+    "abs_coef": 1.527
+  },
+  {
+    "feature": "Variance",
+    "abs_coef": 1.333
+  },
+  {
+    "feature": "ack_flag_number",
+    "abs_coef": 1.247
+  },
+  {
+    "feature": "syn_flag_number",
+    "abs_coef": 1.194
+  },
+  {
+    "feature": "ece_flag_number",
+    "abs_coef": 1.139
+  },
+  {
+    "feature": "Std",
+    "abs_coef": 1.103
+  },
+  {
+    "feature": "Max",
+    "abs_coef": 1.073
+  },
+  {
+    "feature": "HTTPS",
+    "abs_coef": 0.926
+  },
+  {
+    "feature": "SSH",
+    "abs_coef": 0.702
+  },
+  {
+    "feature": "ack_count",
+    "abs_coef": 0.622
+  },
+  {
+    "feature": "Telnet",
+    "abs_coef": 0.595
+  },
+  {
+    "feature": "UDP",
+    "abs_coef": 0.543
+  },
+  {
+    "feature": "fin_flag_number",
+    "abs_coef": 0.511
+  },
+  {
+    "feature": "cwr_flag_number",
+    "abs_coef": 0.478
+  },
+  {
+    "feature": "IRC",
+    "abs_coef": 0.458
+  },
+  {
+    "feature": "IGMP",
+    "abs_coef": 0.398
+  },
+  {
+    "feature": "Header_Length",
+    "abs_coef": 0.381
+  },
+  {
+    "feature": "DNS",
+    "abs_coef": 0.347
+  },
+  {
+    "feature": "DHCP",
+    "abs_coef": 0.33
+  },
+  {
+    "feature": "HTTP",
+    "abs_coef": 0.299
+  },
+  {
+    "feature": "syn_count",
+    "abs_coef": 0.23
+  },
+  {
+    "feature": "Rate",
+    "abs_coef": 0.228
+  },
+  {
+    "feature": "TCP",
+    "abs_coef": 0.228
+  },
+  {
+    "feature": "psh_flag_number",
+    "abs_coef": 0.223
+  },
+  {
+    "feature": "rst_count",
+    "abs_coef": 0.168
+  },
+  {
+    "feature": "ARP",
+    "abs_coef": 0.145
+  },
+  {
+    "feature": "IPv",
+    "abs_coef": 0.145
+  },
+  {
+    "feature": "LLC",
+    "abs_coef": 0.145
+  },
+  {
+    "feature": "IAT",
+    "abs_coef": 0.117
+  },
+  {
+    "feature": "Protocol Type",
+    "abs_coef": 0.109
+  },
+  {
+    "feature": "fin_count",
+    "abs_coef": 0.09
+  },
+  {
+    "feature": "SMTP",
+    "abs_coef": 0.068
+  },
+  {
+    "feature": "ICMP",
+    "abs_coef": 0.051
+  },
+  {
+    "feature": "Time_To_Live",
+    "abs_coef": 0.041
+  },
+  {
+    "feature": "Tot size",
+    "abs_coef": 0.03
+  },
+  {
+    "feature": "AVG",
+    "abs_coef": 0.03
+  },
+  {
+    "feature": "Min",
+    "abs_coef": 0.003
+  }
+]

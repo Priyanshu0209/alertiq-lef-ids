@@ -1,0 +1,53 @@
+{
+  "classes": [
+    "Benign",
+    "Brute Force",
+    "DDoS",
+    "DoS",
+    "Mirai",
+    "Recon",
+    "Spoofing",
+    "Web-based"
+  ],
+  "class_counts": {
+    "Benign": 12000,
+    "Brute Force": 204,
+    "DDoS": 12000,
+    "DoS": 12000,
+    "Mirai": 12000,
+    "Recon": 10562,
+    "Spoofing": 7328,
+    "Web-based": 361
+  },
+  "n_train": 49841,
+  "n_test": 16614,
+  "note": "cap 12,000 flows/class, seed 42",
+  "centralized_multinomial": {
+    "accuracy": 0.6995,
+    "macro_f1": 0.5204,
+    "per_class_recall": {
+      "Benign": 0.7943,
+      "Brute Force": 0.2353,
+      "DDoS": 0.4997,
+      "DoS": 0.97,
+      "Mirai": 0.9967,
+      "Recon": 0.4332,
+      "Spoofing": 0.3728,
+      "Web-based": 0.0
+    }
+  },
+  "federated_multinomial": {
+    "accuracy": 0.739,
+    "macro_f1": 0.5835,
+    "per_class_recall": {
+      "Benign": 0.7213,
+      "Brute Force": 0.1765,
+      "DDoS": 0.6457,
+      "DoS": 0.866,
+      "Mirai": 0.9953,
+      "Recon": 0.6024,
+      "Spoofing": 0.542,
+      "Web-based": 0.0
+    }
+  }
+}

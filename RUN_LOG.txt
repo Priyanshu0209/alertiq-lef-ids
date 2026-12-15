@@ -1,0 +1,30 @@
+LEF-IDS RUN LOG - Thu Nov 12 08:20:24 Asia 2026
+Python: Python 3.12.3
+Data source: SYNTHETIC demo data (not a benchmark - replace with CICIoT2023 for final viva numbers)
+Rows=20000  Attack=9024 (45.1%)  Features=20
+Categories: {'Benign': np.int64(10976), 'DoS': np.int64(1549), 'BruteForce': np.int64(1533), 'DDoS': np.int64(1531), 'Recon': np.int64(1481), 'Spoofing': np.int64(1478), 'Mirai': np.int64(1452)}
+                                   model  accuracy  precision  recall_attack     f1  macro_f1    fpr  roc_auc  model_size_bytes  inference_latency_ms_per_sample
+              Centralized Logistic (SGD)    0.9648     0.9801         0.9410 0.9602    0.9643 0.0157   0.9885              1096                           0.0001
+   Centralized Random Forest (reference)    0.9614     0.9872         0.9264 0.9559    0.9608 0.0098   0.9873           2687110                           0.0048
+           Local-only (avg of 5 clients)    0.9622     0.9796         0.9357 0.9572    0.9617 0.0160   0.9871              1096                           0.0001
+    Federated IID (5 clients, 10 rounds)    0.9642     0.9824         0.9375 0.9594    0.9637 0.0138   0.9885              1096                           0.0000
+Federated non-IID (5 clients, 10 rounds)    0.9626     0.9818         0.9344 0.9575    0.9621 0.0142   0.9882              1096                           0.0000
+    Federated IID (3 clients, 10 rounds)    0.9628     0.9809         0.9357 0.9578    0.9623 0.0149   0.9885              1096                           0.0000
+   Federated IID (10 clients, 10 rounds)    0.9642     0.9828         0.9371 0.9594    0.9637 0.0135   0.9886              1096                           0.0000
+    Federated IID - top 10 features only    0.9602     0.9795         0.9313 0.9548    0.9596 0.0160   0.9880              1016                           0.0000
+
+Saved: results/metrics.json, results/metrics.csv, results/sample_explanations.json, models/global_model.joblib
+
+--- TESTS ---
+....                                                                     [100%]
+4 passed in 3.20s
+
+--- API VERIFICATION ---
+/health -> {"status":"ok","service":"LEF-IDS"}
+/predict (SYN-flood-like flow) -> Attack, probability 1.0, top feature syn_flag_count towards_attack
+Dashboard http://127.0.0.1:8501 -> HTTP 200
+
+--- CICIoT2023 REAL DATA RUN ---
+Balanced subset: 200,000 real flows (100k benign + 100k attacks, 33 attack labels, 39 features)
+Federated IID F1 0.9878 | Centralized F1 0.9882 | RF F1 0.9909 | Federated FPR 0.0011 | Model 1,251 bytes | Comm 640 bytes/client/round
+Full table: real_run/results/metrics.csv

@@ -1,0 +1,69 @@
+{
+  "mirror": "RonaldoMPF/Edge-IIoTset (Hugging Face mirror of Edge-IIoTset)",
+  "file": "test.csv",
+  "columns_sample": [
+    "arp.opcode",
+    "arp.hw.size",
+    "icmp.checksum",
+    "icmp.seq_le",
+    "icmp.unused",
+    "http.content_length",
+    "http.response",
+    "http.tls_port",
+    "tcp.ack",
+    "tcp.ack_raw",
+    "tcp.checksum",
+    "tcp.connection.fin"
+  ],
+  "rows_used": 300000,
+  "attack_share": 0.2868,
+  "centralized": {
+    "model": "centralized_edge",
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall_attack": 1.0,
+    "f1": 1.0,
+    "macro_f1": 1.0,
+    "fpr": 0.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+      [
+        21397,
+        0
+      ],
+      [
+        0,
+        8603
+      ]
+    ],
+    "model_size_bytes": 1699,
+    "inference_latency_ms_per_sample": 0.0001,
+    "n_features": 95
+  },
+  "federated_iid": {
+    "model": "federated_edge",
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall_attack": 1.0,
+    "f1": 1.0,
+    "macro_f1": 1.0,
+    "fpr": 0.0,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "confusion_matrix": [
+      [
+        21397,
+        0
+      ],
+      [
+        0,
+        8603
+      ]
+    ],
+    "model_size_bytes": 1699,
+    "inference_latency_ms_per_sample": 0.0001,
+    "n_features": 95
+  },
+  "note": "Same LEF-IDS pipeline (preprocessing, FedAvg logistic, metrics) trained and tested on Edge-IIoTset: method-level cross-dataset validation. It is NOT zero-shot transfer - the two datasets share no common feature schema. CAUTION: both models separate this mirror's preprocessed test split perfectly (F1 1.0). Perfect scores on the ML-EdgeIIoT preprocessed features are commonly reported and indicate near-separable/leakage-prone features in the preprocessed release, so this result evidences pipeline portability, not real-world accuracy."
+}
